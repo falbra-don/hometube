@@ -12,12 +12,12 @@ bool _toBool(dynamic v) {
   return false;
 }
 
-class Category {
+class InterestCategory {
   final String id;
   final String name;
-  const Category({required this.id, required this.name});
+  const InterestCategory({required this.id, required this.name});
 
-  factory Category.fromJson(Map<String, dynamic> j) => Category(
+  factory InterestCategory.fromJson(Map<String, dynamic> j) => InterestCategory(
         id: (j['id'] ?? '').toString(),
         name: (j['name'] ?? '').toString(),
       );

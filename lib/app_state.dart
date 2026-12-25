@@ -39,7 +39,7 @@ class AppState extends ChangeNotifier {
   String token = '';
   AppUser? user;
 
-  List<Category> categories = [const Category(id: 'cat_all', name: 'الكل')];
+  List<InterestCategory> categories = [const InterestCategory(id: 'cat_all', name: 'الكل')];
   List<Channel> channels = [];
   List<Video> videos = [];
   List<AppUser> users = [];
@@ -51,7 +51,7 @@ class AppState extends ChangeNotifier {
   String? currentVideoId;
 
   Timer? _reconnectTimer;
-  StreamSubscription<List<ConnectivityResult>>? _connSub;
+  StreamSubscription<ConnectivityResult>? _connSub;
   bool _disposed = false;
 
   bool get isAdmin => user?.isAdmin ?? false;
@@ -98,14 +98,14 @@ class AppState extends ChangeNotifier {
   void _initConnectivity() {
     try {
       Connectivity().checkConnectivity().then((res) {
-        final isOn = !res.contains(ConnectivityResult.none);
+        final isOn = res != ConnectivityResult.none;
         if (isOn != online) {
           online = isOn;
           notifyListeners();
         }
       }).catchError((_) {});
       _connSub = Connectivity().onConnectivityChanged.listen((res) {
-        final isOn = !res.contains(ConnectivityResult.none);
+        final isOn = res != ConnectivityResult.none;
         if (isOn != online) {
           online = isOn;
           notifyListeners();
@@ -278,7 +278,7 @@ class AppState extends ChangeNotifier {
     live = false;
     token = '';
     user = null;
-    categories = [const Category(id: 'cat_all', name: 'الكل')];
+    categories = [const InterestCategory(id: 'cat_all', name: 'الكل')];
     channels = [];
     videos = [];
     users = [];
@@ -300,10 +300,10 @@ class AppState extends ChangeNotifier {
     if (rawCats is List) {
       final list = rawCats
           .whereType<Map>()
-          .map((e) => Category.fromJson(Map<String, dynamic>.from(e)))
+          .map((e) => InterestCategory.fromJson(Map<String, dynamic>.from(e)))
           .toList();
       if (!list.any((c) => c.id == 'cat_all')) {
-        list.insert(0, const Category(id: 'cat_all', name: 'الكل'));
+        list.insert(0, const InterestCategory(id: 'cat_all', name: 'الكل'));
       }
       categories = list;
     }
@@ -698,7 +698,7 @@ class AppState extends ChangeNotifier {
     } else {
       created = {'id': 'cat_${DateTime.now().millisecondsSinceEpoch}', 'name': clean};
     }
-    categories.add(Category.fromJson(created));
+    categories.add(InterestCategory.fromJson(created));
     notifyListeners();
   }
 
@@ -836,7 +836,6 @@ class AppState extends ChangeNotifier {
     String? thumbnailFilePath,
   }) async {
     final ch = _first(channels.where((c) => c.id == channelId));
-    final existing = findVideo(id);
     Map<String, dynamic> updated = {};
     if (live) {
       updated = await _api.put('/api/v1/videos/${Uri.encodeComponent(id)}', body: {

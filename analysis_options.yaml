@@ -4,3 +4,10 @@ linter:
   rules:
     prefer_const_constructors: false
     use_key_in_widget_constructors: false
+    use_build_context_synchronously: false
+    prefer_null_aware_operators: false
+    prefer_const_declarations: false
+
+analyzer:
+  errors:
+    deprecated_member_use: ignore

@@ -534,7 +534,7 @@ class _AdminContentScreenState extends State<AdminContentScreen> {
 
 class _ChannelDialog extends StatefulWidget {
   final Channel? existing;
-  final List<Category> categories;
+  final List<InterestCategory> categories;
 
   const _ChannelDialog({this.existing, required this.categories});
 

@@ -45,7 +45,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     final list = state.filteredVideos;
-    final muted = mutedColor(context);
     return Scaffold(
       appBar: AppBar(
         title: Row(
